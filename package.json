@@ -1,0 +1,26 @@
+{
+  "name": "krikbuzz-live",
+  "version": "1.0.0",
+  "description": "A mobile-first cricket match centre with a continuous simulated match, persistent ball events, real-time score updates, fan chat, points-only over predictions and grounded AI commentary.",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Jyotiprakash2033/krikbuzz-live.git"
+  },
+  "keywords": [],
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Jyotiprakash2033/krikbuzz-live/issues"
+  },
+  "homepage": "https://github.com/Jyotiprakash2033/krikbuzz-live#readme",
+  "private": true,
+  "workspaces": [
+    "apps/*"
+  ]
+}
