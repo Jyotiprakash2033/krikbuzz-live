@@ -99,3 +99,13 @@ input { min-width: 0; width: 100%; border: 1px solid var(--border); border-radiu
 .rank-row { display: flex; align-items: center; gap: 15px; padding: 18px 0; border-top: 1px solid var(--border); }
 .rank-row div { flex: 1; }
 .rank { color: var(--muted); font-weight: 700; }
+
+.chat-messages { max-height: 480px; overflow-y: auto; margin: 12px 0 20px; }
+.chat-message { display: flex; gap: 12px; padding: 14px 0; border-top: 1px solid var(--border); }
+.chat-avatar { width: 34px; height: 34px; flex-shrink: 0; display: grid; place-items: center; background: #284b40; color: var(--green); border-radius: 50%; font-weight: 700; }
+.chat-body { flex: 1; min-width: 0; }
+.chat-body strong { font-size: .85rem; }
+.chat-body p { margin-top: 5px; line-height: 1.5; overflow-wrap: anywhere; }
+.chat-compose { display: flex; gap: 10px; }
+.chat-compose input { flex: 1; }
+.chat-compose button { flex-shrink: 0; }

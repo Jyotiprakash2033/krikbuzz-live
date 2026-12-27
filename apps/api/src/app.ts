@@ -1,4 +1,5 @@
-﻿import predictionRouter from "./routes/prediction.routes.js";
+﻿import chatRouter from "./routes/chat.routes.js";
+import predictionRouter from "./routes/prediction.routes.js";
 import express from "express";
 import cors from "cors";
 import helmet from "helmet";
@@ -25,5 +26,7 @@ app.use("/api/auth", authRouter);
 app.use("/api/auth", authRouter);
 app.use("/api/matches", matchRouter);
 app.use("/api/matches", predictionRouter);
+app.use("/api/matches", chatRouter);
 
 export default app;
+

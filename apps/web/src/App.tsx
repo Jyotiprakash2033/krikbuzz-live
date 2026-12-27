@@ -1,4 +1,5 @@
-﻿import { PredictionPanel, LeaderboardPanel } from "./FanPanels";
+﻿import ChatPanel from "./ChatPanel";
+import { PredictionPanel, LeaderboardPanel } from "./FanPanels";
 import { useEffect, useState } from "react";
 import type { FormEvent } from "react";
 
@@ -153,6 +154,7 @@ function App() {
         socket.onopen = () => {
           attempts = 0;
           setConnection("Connected");
+          window.dispatchEvent(new Event("krikbuzz:connected"));
         };
 
         socket.onmessage = ({ data }) => {
@@ -161,7 +163,14 @@ function App() {
           try {
             const ball: Ball = JSON.parse(data);
 
-            if (ball.type !== "ball" || ball.seq <= cursor) return;
+            if (ball.type !== "ball") {
+              window.dispatchEvent(new CustomEvent("krikbuzz:match-event", {
+                detail: ball,
+              }));
+              return;
+            }
+
+            if (ball.seq <= cursor) return;
 
             if (ball.seq !== cursor + 1) {
               socket?.close();
@@ -435,6 +444,8 @@ function App() {
           />
         ) : tab === "Leaderboard" ? (
           <LeaderboardPanel seq={match?.lastSeq ?? 0} />
+        ) : tab === "Chat" ? (
+          <ChatPanel token={session?.token} onSignIn={() => setShowAuth(true)} />
         ) : (
           <section className="panel empty">
             <h2>{tab}</h2>
@@ -477,4 +488,5 @@ function App() {
 }
 
 export default App;
+
 

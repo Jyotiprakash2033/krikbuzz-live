@@ -1,3 +1,4 @@
+﻿import { subscribeToMatchEvents } from "./events.js";
 import type { Server } from "node:http";
 import { WebSocket, WebSocketServer } from "ws";
 import { prisma } from "../lib/prisma.js";
@@ -68,6 +69,22 @@ export function createWebSocketHub(server: Server) {
       }
 
       sendBall(socket, session, event);
+    }
+  });
+
+  const unsubscribeEvents = subscribeToMatchEvents((event) => {
+    const payload = JSON.stringify(event);
+
+    for (const [socket, session] of sessions) {
+      if (session.matchId !== event.matchId || session.replaying) continue;
+      if (socket.readyState !== WebSocket.OPEN) continue;
+
+      if (socket.bufferedAmount > 1024 * 1024) {
+        socket.close(1013, "Slow consumer");
+        continue;
+      }
+
+      socket.send(payload);
     }
   });
 
@@ -169,6 +186,7 @@ export function createWebSocketHub(server: Server) {
 
   wss.on("close", () => {
     unsubscribe();
+    unsubscribeEvents();
     sessions.clear();
   });
 
