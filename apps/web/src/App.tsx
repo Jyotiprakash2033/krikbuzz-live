@@ -269,7 +269,7 @@ function App() {
   }
 
   const score = match?.score;
-  const recent = balls.slice(0, 6).reverse();
+  const recent = balls.filter((ball) => ball.innings === match?.activeInnings).slice(0, 6).reverse();
   const tabs = ["Live", "Predictions", "Leaderboard", "Chat", "Ask AI"];
 
   return (
@@ -498,6 +498,7 @@ function App() {
 }
 
 export default App;
+
 
 
 

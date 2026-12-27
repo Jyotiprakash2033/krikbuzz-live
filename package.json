@@ -7,7 +7,11 @@
     "doc": "docs"
   },
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "npm test -w @krikbuzz/api",
+    "build": "npm run build -w web && npm run build -w @krikbuzz/api",
+    "start": "npm run start -w @krikbuzz/api",
+    "db:generate": "npm exec -w @krikbuzz/api -- prisma generate",
+    "db:deploy": "npm exec -w @krikbuzz/api -- prisma migrate deploy"
   },
   "repository": {
     "type": "git",
