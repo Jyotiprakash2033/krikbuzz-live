@@ -121,7 +121,8 @@ export async function simulateBall(
     return ball;
   }, {
     maxWait: 5000,
-    timeout: 15000,
+    timeout: 45000,
   });
 }
+
 
