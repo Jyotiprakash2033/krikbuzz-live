@@ -2,6 +2,7 @@ import express from "express";
 import cors from "cors";
 import helmet from "helmet";
 import authRouter from "./routes/auth.routes.js";
+import matchRouter from "./routes/match.routes.js";
 
 const app = express();
 
@@ -20,5 +21,7 @@ app.get("/api/health", (_req, res) => {
 });
 
 app.use("/api/auth", authRouter);
+app.use("/api/auth", authRouter);
+app.use("/api/matches", matchRouter);
 
 export default app;
