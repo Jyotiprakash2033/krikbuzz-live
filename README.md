@@ -138,3 +138,36 @@ See docs/ for the initial architecture and implementation plan.
 ## Project status
 
 Core implementation and local integration testing complete. Deployment verification in progress.
+
+## Live deployment
+
+https://krikbuzz-live.wispbyte.app
+
+## Test login instructions
+
+The live scoreboard is accessible without authentication.
+
+1. Open the live application.
+2. Click Sign in and select account registration.
+3. Create a fan account using unique test credentials.
+4. Sign in to access authenticated features.
+
+Administrator credentials are excluded from the repository.
+
+## Feature status
+
+| Feature | Status |
+|---|---|
+| Live T20 simulation | Deployed |
+| WebSocket score updates | Verified |
+| Ordered reconnect replay | Tested locally |
+| JWT authentication | Implemented and tested |
+| Fan chat and moderation | Tested locally |
+| AI-assisted commentary | Implemented with factual fallback |
+| Grounded match Q&A | Deployed |
+| Multi-instance scaling | Future improvement |
+
+## AI Usage Log
+
+ChatGPT assisted with implementation, debugging and documentation.
+

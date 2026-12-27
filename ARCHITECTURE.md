@@ -50,3 +50,58 @@ At 100,000 fans, per-process socket memory, connection limits, fan-out bandwidth
 Database failures must not publish imaginary balls. If AI fails, the scoreboard remains live. On restart, load the last committed match state; never reuse sequence numbers.
 
 Redis, multi-instance coordination and load targets beyond 50 clients are designs, not implemented claims.
+
+## Data model
+
+The application uses PostgreSQL through Prisma.
+
+| Entity | Responsibility |
+|---|---|
+| User | Authentication and authorization |
+| Match | Match state and event sequence |
+| Innings | Runs, wickets, legal balls and target |
+| Ball | Delivery details and commentary |
+| Prediction | Fan submissions and awarded points |
+| Chat message | Match-specific approved messages |
+
+### Relationships
+
+- A match contains multiple innings and deliveries.
+- Each delivery belongs to a match and innings.
+- A user can submit multiple chat messages.
+- Sequence numbers enable ordered event replay.
+
+Database schema: apps/api/prisma/schema.prisma
+
+## Engineering trade-offs
+
+### Single-instance architecture
+
+Simplifies event ordering and writer coordination
+but limits horizontal scalability.
+
+### PostgreSQL persistence
+
+Provides transactional consistency and durable replay
+at the cost of database round trips.
+
+### WebSocket delivery
+
+Reduces HTTP polling overhead but requires reconnection
+handling and missed-event recovery.
+
+### Asynchronous AI processing
+
+Keeps score publication independent of model latency.
+Commentary may arrive after the corresponding delivery.
+
+### Database-grounded answers
+
+Improves factual accuracy while limiting the range
+of supported questions.
+
+### Deployment constraints
+
+Resource-constrained hosting and database latency
+can affect application performance.
+
