@@ -89,3 +89,13 @@ input { min-width: 0; width: 100%; border: 1px solid var(--border); border-radiu
   .account span { display: none; }
   .panel { padding: 15px; }
 }
+
+.prediction-note { margin: 15px 0; line-height: 1.5; font-size: .85rem; }
+.bucket-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.bucket { border: 1px solid var(--border); border-radius: 12px; padding: 20px 6px; background: #192737; color: #eef2f5; display: grid; gap: 5px; }
+.bucket strong { font-size: 1.5rem; }
+.bucket span { color: var(--muted); font-size: .8rem; }
+.bucket:hover, .bucket.selected { border-color: var(--green); background: #18392e; }
+.rank-row { display: flex; align-items: center; gap: 15px; padding: 18px 0; border-top: 1px solid var(--border); }
+.rank-row div { flex: 1; }
+.rank { color: var(--muted); font-weight: 700; }

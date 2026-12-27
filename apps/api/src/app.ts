@@ -1,3 +1,4 @@
+﻿import predictionRouter from "./routes/prediction.routes.js";
 import express from "express";
 import cors from "cors";
 import helmet from "helmet";
@@ -23,5 +24,6 @@ app.get("/api/health", (_req, res) => {
 app.use("/api/auth", authRouter);
 app.use("/api/auth", authRouter);
 app.use("/api/matches", matchRouter);
+app.use("/api/matches", predictionRouter);
 
 export default app;

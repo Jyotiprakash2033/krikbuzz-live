@@ -14,6 +14,7 @@ enum Role {
 }
 
 model User {
+  predictions Prediction[]
   id           String   @id @default(uuid())
   name         String
   email        String   @unique
@@ -46,6 +47,7 @@ model Match {
 }
 
 model Innings {
+  predictions Prediction[]
   id              String        @id @default(uuid())
   matchId         String
   number          Int
@@ -88,5 +90,22 @@ model Ball {
   inningsState Innings @relation(fields: [matchId, innings], references: [matchId, number], onDelete: Cascade)
 
   @@unique([matchId, seq])
+  @@index([matchId, innings, over])
+}
+model Prediction {
+  id          String    @id @default(uuid())
+  userId      String
+  matchId     String
+  innings     Int
+  over        Int
+  bucket      String
+  points      Int       @default(0)
+  settledAt   DateTime?
+  createdAt   DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  inningsState Innings @relation(fields: [matchId, innings], references: [matchId, number], onDelete: Cascade)
+
+  @@unique([userId, matchId, innings, over])
   @@index([matchId, innings, over])
 }

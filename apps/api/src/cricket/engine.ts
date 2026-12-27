@@ -1,3 +1,4 @@
+﻿import { settleOver } from "../predictions/service.js";
 import { prisma } from "../lib/prisma.js";
 import { DEMO_MATCH_ID, getTeam } from "./demo.js";
 import {
@@ -69,6 +70,10 @@ export async function simulateBall(
         },
       },
     });
+
+    if (score.completed || (delivery.isLegal && score.legalBalls % 6 === 0)) {
+      await settleOver(tx, matchId, innings.number, over);
+    }
 
     await tx.innings.update({
       where: { id: innings.id },

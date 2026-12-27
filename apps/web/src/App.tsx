@@ -1,4 +1,5 @@
-﻿import { useEffect, useState } from "react";
+﻿import { PredictionPanel, LeaderboardPanel } from "./FanPanels";
+import { useEffect, useState } from "react";
 import type { FormEvent } from "react";
 
 type Score = {
@@ -423,6 +424,17 @@ function App() {
               </section>
             </aside>
           </div>
+        ) : tab === "Predictions" ? (
+          <PredictionPanel
+            token={session?.token}
+            innings={match?.activeInnings ?? 1}
+            legalBalls={score?.legalBalls ?? 0}
+            lastBallOver={balls[0]?.innings === match?.activeInnings ? balls[0]?.over : undefined}
+            seq={match?.lastSeq ?? 0}
+            onSignIn={() => setShowAuth(true)}
+          />
+        ) : tab === "Leaderboard" ? (
+          <LeaderboardPanel seq={match?.lastSeq ?? 0} />
         ) : (
           <section className="panel empty">
             <h2>{tab}</h2>
@@ -465,3 +477,4 @@ function App() {
 }
 
 export default App;
+
