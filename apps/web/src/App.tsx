@@ -1,4 +1,5 @@
-﻿import ChatPanel from "./ChatPanel";
+﻿import AskPanel from "./AskPanel";
+import ChatPanel from "./ChatPanel";
 import { PredictionPanel, LeaderboardPanel } from "./FanPanels";
 import { useEffect, useState } from "react";
 import type { FormEvent } from "react";
@@ -162,6 +163,13 @@ function App() {
 
           try {
             const ball: Ball = JSON.parse(data);
+
+            if (ball.type === "commentary" && typeof ball.commentary === "string") {
+              setBalls((previous) => previous.map((item) =>
+                item.seq === ball.seq ? { ...item, commentary: ball.commentary } : item
+              ));
+              return;
+            }
 
             if (ball.type !== "ball") {
               window.dispatchEvent(new CustomEvent("krikbuzz:match-event", {
@@ -446,6 +454,8 @@ function App() {
           <LeaderboardPanel seq={match?.lastSeq ?? 0} />
         ) : tab === "Chat" ? (
           <ChatPanel token={session?.token} onSignIn={() => setShowAuth(true)} />
+        ) : tab === "Ask AI" ? (
+          <AskPanel token={session?.token} onSignIn={() => setShowAuth(true)} />
         ) : (
           <section className="panel empty">
             <h2>{tab}</h2>
@@ -488,5 +498,6 @@ function App() {
 }
 
 export default App;
+
 
 

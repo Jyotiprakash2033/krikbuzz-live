@@ -1,3 +1,4 @@
+﻿import { startCommentaryWorker } from "./ai/commentary.js";
 import "dotenv/config";
 import { createServer } from "node:http";
 import app from "./app.js";
@@ -19,12 +20,14 @@ async function main() {
     console.log(`WebSocket running on ws://localhost:${port}/ws`);
   });
 
+  const stopCommentary = startCommentaryWorker();
   const stopSimulator = startSimulator();
 
   console.log("Demo match simulator started");
 
   function shutdown() {
     stopSimulator();
+    stopCommentary();
 
     for (const client of hub.clients) {
       client.terminate();

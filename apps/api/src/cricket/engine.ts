@@ -1,4 +1,5 @@
-﻿import { settleOver } from "../predictions/service.js";
+﻿import { commentaryChoices } from "../ai/phrases.js";
+import { settleOver } from "../predictions/service.js";
 import { prisma } from "../lib/prisma.js";
 import { DEMO_MATCH_ID, getTeam } from "./demo.js";
 import {
@@ -62,6 +63,11 @@ export async function simulateBall(
         batter: innings.striker,
         bowler,
         ...delivery,
+        commentary: commentaryChoices({
+          ...delivery,
+          batter: innings.striker,
+          bowler,
+        })[0],
         scoreAfter: {
           ...score,
           battingTeam: innings.battingTeam,
@@ -118,3 +124,4 @@ export async function simulateBall(
     timeout: 15000,
   });
 }
+

@@ -1,4 +1,5 @@
-﻿import chatRouter from "./routes/chat.routes.js";
+﻿import askRouter from "./routes/ask.routes.js";
+import chatRouter from "./routes/chat.routes.js";
 import predictionRouter from "./routes/prediction.routes.js";
 import express from "express";
 import cors from "cors";
@@ -27,6 +28,8 @@ app.use("/api/auth", authRouter);
 app.use("/api/matches", matchRouter);
 app.use("/api/matches", predictionRouter);
 app.use("/api/matches", chatRouter);
+app.use("/api/matches", askRouter);
 
 export default app;
+
 
