@@ -145,14 +145,59 @@ https://krikbuzz-live.wispbyte.app
 
 ## Test login instructions
 
-The live scoreboard is accessible without authentication.
+Live application: https://krikbuzz-live.wispbyte.app
 
-1. Open the live application.
-2. Click Sign in and select account registration.
-3. Create a fan account using unique test credentials.
-4. Sign in to access authenticated features.
+The scoreboard and ball-by-ball feed are publicly accessible.
 
-Administrator credentials are excluded from the repository.
+### Fan test account
+
+Evaluators can create an isolated test account using the following
+PowerShell commands. No existing account or email inbox is required
+if email verification is disabled.
+
+```powershell
+$base = "https://krikbuzz-live.wispbyte.app"
+$email = "reviewer-$([guid]::NewGuid().ToString('N').Substring(0,10))@example.com"
+$password = [guid]::NewGuid().ToString('N') + "Aa1!"
+
+$signup = @{
+    name = "DemoReviewer"
+    email = $email
+    password = $password
+} | ConvertTo-Json
+
+$null = Invoke-RestMethod -Method Post -Uri "$base/api/auth/signup" -ContentType "application/json" -Body $signup
+
+$login = @{
+    email = $email
+    password = $password
+} | ConvertTo-Json
+
+$result = Invoke-RestMethod -Method Post -Uri "$base/api/auth/login" -ContentType "application/json" -Body $login
+
+if ($result.token) {
+    Write-Host "Login verified"
+    Write-Host "Email: $email"
+    Write-Host "Password: $password"
+}
+```
+
+Use the generated credentials through the Sign in button.
+
+Alternatively, register directly through the application's
+registration interface.
+
+### Administrator testing
+
+Administrator access is enforced server-side.
+Administrator credentials are deliberately excluded from
+the public repository.
+
+For local evaluation, promote an existing test account using:
+
+    npm exec -w @krikbuzz/api -- tsx scripts/promote-admin.ts TEST_ACCOUNT_EMAIL
+
+Sign in again after promotion to obtain an updated token.
 
 ## Feature status
 
@@ -170,4 +215,5 @@ Administrator credentials are excluded from the repository.
 ## AI Usage Log
 
 ChatGPT assisted with implementation, debugging and documentation.
+
 
